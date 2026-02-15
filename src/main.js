@@ -1,6 +1,5 @@
 import express from "express";
 import conectaComDB from "./config/dbConnect.js";
-import livros from "./models/Livro.js";
 
 const conexao = await conectaComDB();
 
@@ -22,10 +21,10 @@ app.get("/", (req, res) => {
   res.status(200).send("body");
 });
 
-app.get("/livros", async (req, res) => {
-  const listaLivros = await livros.find({});
-  res.status(200).json(listaLivros);
-});
+// app.get("/livros", async (req, res) => {
+//   const listaLivros = await livros.find({});
+//   res.status(200).json(listaLivros);
+// });
 
 //
 
