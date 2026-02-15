@@ -1,4 +1,15 @@
 import express from "express";
+import conectaComDB from "./config/dbConnect.js";
+
+const conexao = await conectaComDB();
+
+conexao.on("error", (erro) => {
+  console.error(erro);
+});
+
+conexao.once("open", () => {
+  console.log("conexao bem-sucedida");
+});
 
 const port = 3000;
 const app = express();
