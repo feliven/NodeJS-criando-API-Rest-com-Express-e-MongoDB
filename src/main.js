@@ -22,33 +22,4 @@ app.get("/", (req, res) => {
   res.status(200).send("body");
 });
 
-// app.get("/livros", async (req, res) => {
-//   const listaLivros = await livros.find({});
-//   res.status(200).json(listaLivros);
-// });
-
-//
-
-app.get("/livros/:id", (req, res) => {
-  //
-  res.status(200).json(listaLivros[index]);
-});
-
-app.put("/livros/:id", (req, res) => {
-  //
-  listaLivros[index].titulo = req.body.titulo;
-  res.status(200).json(listaLivros);
-});
-
-app.delete("/livros/:id", (req, res) => {
-  //
-  listaLivros.splice(index, 1);
-  res.status(200).send("livro deletado");
-});
-
-app.post("/livros", (req, res) => {
-  listaLivros.push(req.body);
-  res.status(201).send("livro cadastrado com sucesso");
-});
-
 export default app;
