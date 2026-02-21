@@ -59,6 +59,17 @@ class LivroController {
       res.status(500).json({ message: `${erro.message} - falha ao remover livro` });
     }
   }
+
+  static async listarLivrosPorEditora(req, res) {
+    const editora = req.query.editora;
+    try {
+      const livrosPorEditora = await livro.find({ editora: editora });
+      res.status(200).json(livrosPorEditora);
+    } catch (erro) {
+      console.error("listarLivrosPorEditora:", erro);
+      res.status(500).json({ message: `${erro.message} - falha ao listar livros por editora` });
+    }
+  }
 }
 
 export default LivroController;
